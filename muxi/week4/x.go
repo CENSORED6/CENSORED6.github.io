@@ -22,14 +22,32 @@ var mu sync.Mutex
 
 // 注册
 func register(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "请使用 POST 请求", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var user User
+	if err := json.NewDecoder(r.Body).Decode(&user); err != nil {
+		http.Error(w, "JSON 格式错误", http.StatusBadRequest)
+		return
+	}
+
+	if user.Username == "" || user.Password == "" {
+		http.Error(w, "用户名和密码不能为空", http.StatusBadRequest)
+		return
+	}
+
 	mu.Lock()
 	defer mu.Unlock()
-	var user User
-	err := json.NewDecoder(r.Body).Decode(&user)
-	if err != nil {
-		panic(err)
+
+	if _, exists := users[user.Username]; exists {
+		http.Error(w, "用户名已经注册", http.StatusConflict)
+		return
 	}
+
 	users[user.Username] = user
+
 	fmt.Fprintln(w, "注册成功")
 }
 
