@@ -141,6 +141,37 @@ func fn(m []MSG) {
 学习成果：
 [第三周](https://github.com/CENSORED6/CENSORED6.github.io/tree/main/muxi/week3) 
 
+## Week 4
+主线任务：
+利用学习内容完成用户管理系统：
+- [X] 1. 具有注册、登录、修改密码、获取和修改用户信息等功能
+- [X] 2. 登陆功能需要存储用户状态，用 cookie/session/token 之一实现即可
+- [X] 3. 定义一个结构体存储用户，用户具有用户名、昵称等基本信息
+- [X] 4. 不需要数据持久化，使用全局变量存储即可，也可以试试存文件里
+- [X] 5. 只需要写后端API，不需要写前端页面
+- [X] 6. Apifox测试
+
+
+学习成果：
+[第四周](https://github.com/CENSORED6/CENSORED6.github.io/tree/main/muxi/week4)
+
+## Week 5
+学习目标:
+- [X] 1. 了解数据库的基本概念，了解关系型数据库和非关系型数据库的区别
+- [X] 2. 安装 MySQL (物理机或docker安装，推荐后者)
+- [X] 3. 学习数据库三范式+BCNF范式 （这个有点难理解）
+- [X] 4. 学习 SQL 基本语法和mysql基本使用（终端和可视化都要会）
+  - SQL 支持的数据类型（以 MySQL 版为主）
+  - 数据定义语言 DDL：
+    - 数据库的创建、删除； 
+    - 对表的创建、删除和修改；
+  - 数据操纵语言 DML：
+    - 表数据的增删改
+    - 数据的查询（排序、过滤、数量限制等）
+    - 表连接
+
+学习成果：
+[第五周](https://github.com/CENSORED6/CENSORED6.github.io/tree/main/muxi/week5)
 
 ## 找我
 
